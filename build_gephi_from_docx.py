@@ -161,14 +161,17 @@ def build_stem_info(clusters, cluster_colors):
         for item in cluster:
 
             stem_clean = re.split(r"\s*\(.*\)\s*", item)[0].strip()
-            has_star = stem_clean.endswith("*")
-            base = stem_clean.rstrip("*")
+            # spelling variants of one stem: "sanguin*|sangvin*" -> one node
+            variants = [v.strip() for v in stem_clean.split("|") if v.strip()]
+            has_star = variants[0].endswith("*")
+            base = variants[0].rstrip("*")
             canonical = base.lower()
 
-            if has_star:
-                regex = rf"\b{re.escape(base)}\w*"
-            else:
-                regex = rf"\b{re.escape(base)}\b"
+            alts = []
+            for v in variants:
+                b = v.rstrip("*")
+                alts.append(rf"{re.escape(b)}\w*" if v.endswith("*") else rf"{re.escape(b)}\b")
+            regex = r"\b(?:" + "|".join(alts) + ")"
 
             stem_info.append({
                 "stem": stem_clean,

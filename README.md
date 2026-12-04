@@ -66,6 +66,7 @@ Rules:
 - headings are automatically removed
 - `*` means wildcard stem matching
 - `go*` matches `go`, `goes`, `going`, etc.
+- spelling variants of one stem can be joined with `|`, e.g. `sanguin*|sangvin*`; they are counted as one node, named after the first variant
 - text inside parentheses is removed
 
 ### 3. Optional Exclude Words TXT
