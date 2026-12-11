@@ -217,6 +217,8 @@ def main():
 
     for w in windows:
 
+        w = re.sub(r"\b(?:" + "|".join(map(re.escape, exclude_words)) + r")\b", " ", w, flags=re.IGNORECASE)
+
         present = set()
 
         for info in stem_info:
